@@ -3,105 +3,96 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ramadan Tracker</title>
+    <title>Ramadan Tracker | Hasin & Naja</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
-        body { background-color: #0f172a; color: #f8fafc; font-family: 'Inter', sans-serif; }
-        .card { background: #1e293b; border-radius: 15px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
-        .accent-gold { color: #fbbf24; }
-        .checkbox-custom { width: 20px; height: 20px; accent-color: #fbbf24; }
+        :root {
+            --gold: #D4AF37;
+            --deep-blue: #0A172B;
+            --card-bg: #16243d;
+        }
+        body { 
+            background-color: var(--deep-blue); 
+            color: #e2e8f0; 
+            font-family: 'Inter', sans-serif;
+            background-image: radial-gradient(circle at top right, #1e293b 0%, #0a172b 100%);
+        }
+        .arabic-font { font-family: 'Amiri', serif; }
+        .card { 
+            background: var(--card-bg); 
+            border: 1px solid #1e293b;
+            border-top: 3px solid var(--gold);
+            border-radius: 12px; 
+            padding: 1.25rem; 
+            margin-bottom: 1.5rem; 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+        }
+        .checkbox-custom { 
+            width: 20px; height: 20px; accent-color: var(--gold); cursor: pointer; 
+        }
+        .user-btn-active { background-color: var(--gold); color: black; box-shadow: 0 0 10px var(--gold); }
+        .sub-item { padding-left: 2rem; border-left: 1px dashed #334155; margin-left: 0.5rem; }
+        .accent-gold { color: var(--gold); }
     </style>
 </head>
-<body class="p-4 md:p-8">
+<body class="p-4 md:p-8 min-h-screen">
 
     <div class="max-w-md mx-auto">
         <header class="text-center mb-8">
-            <h1 class="text-3xl font-bold accent-gold">Ramadan 2026</h1>
-            <p class="text-slate-400">Activity Tracker</p>
+            <h1 class="text-4xl font-bold accent-gold arabic-font mb-2">Ramadan Mubarak</h1>
+            <div class="flex flex-col gap-4 items-center">
+                <div class="inline-flex bg-slate-800 p-1 rounded-full">
+                    <button onclick="switchUser('HASIN')" id="btn-HASIN" class="px-6 py-1.5 rounded-full font-bold transition-all user-btn-active">HASIN</button>
+                    <button onclick="switchUser('NAJA')" id="btn-NAJA" class="px-6 py-1.5 rounded-full font-bold transition-all text-slate-400">NAJA</button>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span class="text-sm font-semibold tracking-widest uppercase">Day</span>
+                    <select id="day-select" onchange="loadData()" class="bg-slate-800 text-white border border-slate-700 rounded-md px-3 py-1 outline-none focus:border-gold">
+                        </select>
+                </div>
+            </div>
         </header>
 
-        <div class="flex justify-center gap-4 mb-8">
-            <button onclick="switchUser('HASIN')" id="btn-HASIN" class="px-6 py-2 rounded-full font-bold bg-amber-500 text-white">HASIN</button>
-            <button onclick="switchUser('NAJA')" id="btn-NAJA" class="px-6 py-2 rounded-full font-bold bg-slate-700 text-slate-300">NAJA</button>
-        </div>
-
-        <div id="tracker-container" class="space-y-6">
-            <section class="card">
-                <h2 class="text-xl font-semibold mb-4 border-b border-slate-700 pb-2">Swala</h2>
-                <div class="grid grid-cols-1 gap-3" id="swala-list">
+        <div id="tracker-body">
+            <div class="card">
+                <h2 class="text-xl font-bold accent-gold mb-4 flex items-center gap-2">
+                    🌙 Swala & Adkar
+                </h2>
+                <div id="prayer-container" class="space-y-4">
                     </div>
-            </section>
+            </div>
 
-            <section class="card">
-                <h2 class="text-xl font-semibold mb-4 border-b border-slate-700 pb-2">Quran Recitation</h2>
+            <div class="card">
+                <h2 class="text-xl font-bold accent-gold mb-4">📖 Quran & Tech</h2>
                 <div class="space-y-4">
-                    <label class="block text-sm">Pages/Juz' Completed Today:</label>
-                    <input type="text" id="quran-input" oninput="saveData()" class="w-full bg-slate-900 border border-slate-700 rounded p-2 focus:outline-none focus:border-amber-500">
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Quran Recitation</label>
+                        <input type="text" id="quran-input" placeholder="e.g. 1 Juz, 10 Pages" oninput="saveData()" 
+                               class="w-full bg-slate-900 border border-slate-700 rounded p-3 outline-none focus:border-gold">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-1">Screen Time (Hours)</label>
+                        <input type="text" id="screen-input" placeholder="e.g. 2 hrs" oninput="saveData()" 
+                               class="w-full bg-slate-900 border border-slate-700 rounded p-3 outline-none focus:border-gold">
+                    </div>
                 </div>
-            </section>
-
-            <section class="card">
-                <h2 class="text-xl font-semibold mb-4 border-b border-slate-700 pb-2">Daily Duas</h2>
-                <div class="flex items-center justify-between">
-                    <span>Recited Morning/Evening Duas?</span>
-                    <input type="checkbox" id="dua-check" onchange="saveData()" class="checkbox-custom">
-                </div>
-            </section>
+            </div>
         </div>
     </div>
 
     <script>
         let currentUser = 'HASIN';
-        const prayers = ['Tahajjud', 'Subh', 'Luhr', 'Asar', 'Maghrib', 'Isha', 'Tharaveeh'];
+        const structure = {
+            'Thahajjud': [],
+            'Subh': ['Sunnah', 'Adkar', 'Dua'],
+            'Duhr': ['Sunnah', 'Adkar', 'Dua'],
+            'Asr': ['Adkar', 'Dua'],
+            'Magrib': ['Sunnah', 'Adkar', 'Dua'],
+            'Isha': ['Sunnah', 'Adkar', 'Dua'],
+            'Tharaweeh': []
+        };
 
         function init() {
-            const list = document.getElementById('swala-list');
-            list.innerHTML = prayers.map(p => `
-                <div class="flex justify-between items-center">
-                    <label for="${p}">${p}</label>
-                    <input type="checkbox" id="${p}" onchange="saveData()" class="checkbox-custom">
-                </div>
-            `).join('');
-            loadData();
-        }
-
-        function switchUser(user) {
-            currentUser = user;
-            document.getElementById('btn-HASIN').className = user === 'HASIN' ? 'px-6 py-2 rounded-full font-bold bg-amber-500 text-white' : 'px-6 py-2 rounded-full font-bold bg-slate-700 text-slate-300';
-            document.getElementById('btn-NAJA').className = user === 'NAJA' ? 'px-6 py-2 rounded-full font-bold bg-amber-500 text-white' : 'px-6 py-2 rounded-full font-bold bg-slate-700 text-slate-300';
-            loadData();
-        }
-
-        function saveData() {
-            const data = {
-                quran: document.getElementById('quran-input').value,
-                dua: document.getElementById('dua-check').checked,
-                prayers: {}
-            };
-            prayers.forEach(p => {
-                data.prayers[p] = document.getElementById(p).checked;
-            });
-            localStorage.setItem(`ramadan_${currentUser}`, JSON.stringify(data));
-        }
-
-        function loadData() {
-            const saved = localStorage.getItem(`ramadan_${currentUser}`);
-            if (saved) {
-                const data = JSON.parse(saved);
-                document.getElementById('quran-input').value = data.quran || '';
-                document.getElementById('dua-check').checked = data.dua || false;
-                prayers.forEach(p => {
-                    document.getElementById(p).checked = data.prayers[p] || false;
-                });
-            } else {
-                // Reset form for new user if no data
-                document.getElementById('quran-input').value = '';
-                document.getElementById('dua-check').checked = false;
-                prayers.forEach(p => document.getElementById(p).checked = false);
-            }
-        }
-
-        init();
-    </script>
-</body>
-</html>
+            // Setup Day Dropdown
+            const ds = document.getElementById('day-select
